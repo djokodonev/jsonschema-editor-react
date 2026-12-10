@@ -8,7 +8,7 @@ import { useDebouncedCallback } from "use-debounce";
 import { SchemaObject } from "../schema-object";
 import { SchemaArray } from "../schema-array";
 import { DropPlus } from "../drop-plus";
-import { Input, Select, Tooltip, Button, Checkbox, message } from "antd";
+import { Input, Select, Tooltip, Button, Checkbox, message, theme } from "antd";
 import {
   SettingOutlined,
   PlusOutlined,
@@ -33,6 +33,8 @@ export interface SchemaItemProps {
 export const SchemaItem: React.FunctionComponent<SchemaItemProps> = (
   props: React.PropsWithChildren<SchemaItemProps>
 ) => {
+  // KAN-7235: colours come from the host app's theme.
+  const { token } = theme.useToken();
   const {
     item,
     name,
@@ -106,18 +108,18 @@ export const SchemaItem: React.FunctionComponent<SchemaItemProps> = (
     <div style={{ marginLeft: 24, marginBottom: 8 }}>
       <div
         style={{
-          backgroundColor: "#fff",
-          border: "1px solid #e8e8e8",
+          backgroundColor: token.colorBgContainer,
+          border: `1px solid ${token.colorBorderSecondary}`,
           borderRadius: "4px",
           padding: "8px",
           transition: "all 0.2s",
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "#40a9ff";
-          e.currentTarget.style.boxShadow = "0 2px 4px rgba(64,169,255,0.1)";
+          e.currentTarget.style.borderColor = token.colorPrimaryHover;
+          e.currentTarget.style.boxShadow = token.boxShadowTertiary;
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "#e8e8e8";
+          e.currentTarget.style.borderColor = token.colorBorderSecondary;
           e.currentTarget.style.boxShadow = "none";
         }}
       >

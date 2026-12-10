@@ -1,7 +1,7 @@
 import * as React from "react";
 import { JSONSchema7 } from "../../JsonSchemaEditor.types";
 import { getDefaultSchema, DataType, random } from "../utils";
-import { Input, Select, Tooltip, Button, Checkbox } from "antd";
+import { Input, Select, Tooltip, Button, Checkbox, theme } from "antd";
 import { PlusOutlined, EyeOutlined } from "@ant-design/icons";
 
 export interface SchemaRootProps {
@@ -15,6 +15,8 @@ export interface SchemaRootProps {
 export const SchemaRoot: React.FunctionComponent<SchemaRootProps> = (
   props: React.PropsWithChildren<SchemaRootProps>
 ) => {
+  // KAN-7235: colours come from the host app's theme.
+  const { token } = theme.useToken();
   const { schema, isReadOnly, updateSchema, onPreview } = props;
 
   const handleTitleChange = (value: string) => {
@@ -46,12 +48,12 @@ export const SchemaRoot: React.FunctionComponent<SchemaRootProps> = (
     <div data-testid="jsonschema-editor">
       <div
         style={{
-          backgroundColor: "#fff",
-          border: "1px solid #d9d9d9",
+          backgroundColor: token.colorBgContainer,
+          border: `1px solid ${token.colorBorder}`,
           borderRadius: "6px",
           padding: "12px",
           marginBottom: "12px",
-          boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
+          boxShadow: token.boxShadowTertiary,
         }}
       >
         <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>

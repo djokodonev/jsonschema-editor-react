@@ -8,7 +8,7 @@ import {
 } from "../utils";
 import { SchemaObject } from "../schema-object";
 import { AdvancedSettings } from "../schema-advanced";
-import { Modal, Input, Select, Tooltip, Button } from "antd";
+import { Modal, Input, Select, Tooltip, Button, theme } from "antd";
 import { SettingOutlined, PlusOutlined } from "@ant-design/icons";
 
 export interface SchemaArrayProps {
@@ -20,6 +20,8 @@ export interface SchemaArrayProps {
 export const SchemaArray: React.FunctionComponent<SchemaArrayProps> = (
   props: React.PropsWithChildren<SchemaArrayProps>
 ) => {
+  // KAN-7235: colours come from the host app's theme.
+  const { token } = theme.useToken();
   const { schema, isReadOnly, updateSchema } = props;
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
 
@@ -107,12 +109,12 @@ export const SchemaArray: React.FunctionComponent<SchemaArrayProps> = (
     <div style={{ marginLeft: 24, marginTop: 8 }}>
       <div
         style={{
-          backgroundColor: "#fff",
-          border: "1px solid #d9d9d9",
+          backgroundColor: token.colorBgContainer,
+          border: `1px solid ${token.colorBorder}`,
           borderRadius: "6px",
           padding: "12px",
           marginBottom: "12px",
-          boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
+          boxShadow: token.boxShadowTertiary,
         }}
       >
         <div

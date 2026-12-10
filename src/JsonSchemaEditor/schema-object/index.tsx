@@ -2,7 +2,7 @@ import * as React from "react";
 import { SchemaItem } from "../schema-item";
 import { JSONSchema7 } from "../../JsonSchemaEditor.types";
 import { AdvancedSettings } from "../schema-advanced";
-import { Modal, Button, Tooltip } from "antd";
+import { Modal, Button, Tooltip, theme } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { getDefaultSchema, DataType, random } from "../utils";
 
@@ -15,6 +15,8 @@ export interface SchemaObjectProps {
 export const SchemaObject: React.FunctionComponent<SchemaObjectProps> = (
   props: React.PropsWithChildren<SchemaObjectProps>
 ) => {
+  // KAN-7235: colours come from the host app's theme.
+  const { token } = theme.useToken();
   const { schema, isReadOnly, updateSchema } = props;
   const [advancedOpen, setAdvancedOpen] = React.useState(false);
   const [advancedItem, setAdvancedItem] = React.useState<string>("");
@@ -156,8 +158,8 @@ export const SchemaObject: React.FunctionComponent<SchemaObjectProps> = (
       ) : (
         <div
           style={{
-            backgroundColor: "#fff",
-            border: "1px dashed #d9d9d9",
+            backgroundColor: token.colorBgContainer,
+            border: `1px dashed ${token.colorBorder}`,
             borderRadius: "4px",
             padding: "16px",
             textAlign: "center",
