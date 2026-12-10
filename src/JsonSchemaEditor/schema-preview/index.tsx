@@ -1,6 +1,6 @@
 import * as React from "react";
 import { JSONSchema7 } from "../../JsonSchemaEditor.types";
-import { Modal, Tabs, Button } from "antd";
+import { Modal, Tabs, Button, theme } from "antd";
 import { CopyOutlined, CheckOutlined } from "@ant-design/icons";
 import { generateExample } from "../utils/exampleGenerator";
 
@@ -13,6 +13,8 @@ export interface SchemaPreviewProps {
 export const SchemaPreview: React.FunctionComponent<SchemaPreviewProps> = (
   props: React.PropsWithChildren<SchemaPreviewProps>
 ) => {
+  // KAN-7235: colours come from the host app's theme.
+  const { token } = theme.useToken();
   const { schema, open, onClose } = props;
   const [copied, setCopied] = React.useState<string | null>(null);
 
@@ -64,7 +66,7 @@ export const SchemaPreview: React.FunctionComponent<SchemaPreviewProps> = (
           </div>
           <pre
             style={{
-              backgroundColor: "#f5f5f5",
+              backgroundColor: token.colorFillQuaternary,
               padding: "12px",
               borderRadius: "4px",
               overflow: "auto",
@@ -100,7 +102,7 @@ export const SchemaPreview: React.FunctionComponent<SchemaPreviewProps> = (
           </div>
           <pre
             style={{
-              backgroundColor: "#f5f5f5",
+              backgroundColor: token.colorFillQuaternary,
               padding: "12px",
               borderRadius: "4px",
               overflow: "auto",

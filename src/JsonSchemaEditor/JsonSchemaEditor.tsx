@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ConfigProvider } from "antd";
+import { ConfigProvider, theme } from "antd";
 import {
   useSchemaStateReact,
   defaultSchema,
@@ -14,6 +14,8 @@ import { SchemaPreview } from "./schema-preview";
 export * from "../JsonSchemaEditor.types";
 
 export const JsonSchemaEditor = (props: SchemaEditorProps) => {
+  // KAN-7235: colours come from the host app's theme (hooks run before the early returns).
+  const { token } = theme.useToken();
   const { onSchemaChange, readOnly, data } = props;
   const [previewOpen, setPreviewOpen] = React.useState(false);
 
@@ -38,7 +40,7 @@ export const JsonSchemaEditor = (props: SchemaEditorProps) => {
       <div
         style={{
           padding: "16px",
-          backgroundColor: "#fafafa",
+          backgroundColor: token.colorBgLayout,
           minHeight: "100vh",
         }}
       >
